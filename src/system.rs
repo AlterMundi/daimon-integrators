@@ -194,6 +194,11 @@ pub fn apply_power(mode: PowerMode, save: bool) -> io::Result<()> {
             })
             .ok_or_else(|| error("fan cooling device missing"))?;
         let state = number(cooling.join("cur_state")).unwrap_or(1);
+        // pwm-fan ignores a write of its current state, so leaving silent mode
+        // (pwm1 forced to 0) at a hot state kept the fan stopped. Step through
+        // another state so the driver reapplies the PWM for `state`.
+        let other = if state == 0 { 1 } else { 0 };
+        fs::write(cooling.join("cur_state"), format!("{other}\n"))?;
         fs::write(cooling.join("cur_state"), format!("{state}\n"))?;
     }
     if save {
