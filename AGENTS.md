@@ -1,5 +1,7 @@
 # Integrator development
 
+Read [NORTE.md](NORTE.md), this project's map, before planning, reviewing or ruling on work here.
+
 Read the Matrix foundation before changing ontology. `/integrators` are reachable
 perceptor/actuator hubs; they are not beings merely because they host a device UI.
 Matrix owns semantic authority; Cluster owns resource lifecycle and observed effects.
